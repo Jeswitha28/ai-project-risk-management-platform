@@ -1,20 +1,21 @@
 {
   "scope": {
     "goals": [
-      "Build a web app where students can register for campus events."
+      "Develop an AI Project Intelligence & Risk Advisor platform that ingests project documents and provides automated insights, risk forecasts, and actionable recommendations."
     ],
     "deliverables": [
-      "login module",
-      "event listing",
-      "registration",
-      "admin dashboard"
+      "Document-ingestion pipeline supporting PDF, DOCX, CSV, and plain text uploads",
+      "RAG‑powered project knowledge base with document chunking, embedding generation, and vector store indexing",
+      "Multi‑agent pipeline that extracts scope, identifies risks, forecasts schedule challenges, generates missing documentation (user stories, risk registers), and scores project health",
+      "Conversational project assistant for natural‑language queries grounded in uploaded documents",
+      "Project Insights and Risk Summary Dashboard"
     ],
     "milestones": [
       {
-        "name": "First working version",
-        "date": "30 November 2026",
-        "evidence": "The first working version is due on 30 November 2026.",
-        "source_file": "sample_proposal.pdf"
+        "name": "Milestone 1",
+        "date": "Week 1-2",
+        "evidence": "Milestone 1 (Week 1-2 | ~10 Hours) Study RAG architecture, multi-agent design patterns, and project management fundamentals.",
+        "source_file": "milestone 1 risk management.docx"
       }
     ],
     "timeline": {
@@ -23,118 +24,271 @@
     },
     "responsibilities": [
       {
+        "person": "Asha",
+        "task": "Project Lead; prepared status update; decide database choice",
+        "evidence": "Prepared by: Asha (Project Lead) ... Decide between PostgreSQL and MySQL | Asha | Not mentioned | Pending decision",
+        "source_file": "status_update.docx"
+      },
+      {
+        "person": "Ravi",
+        "task": "Backend developer; finished event listing page; responsible for login module and payment gateway tasks",
+        "evidence": "Event listing page | Ravi | Done | Completed on 10 Nov ... Login module | Ravi | 70% done ... Finalise payment gateway | Ravi | 20 Oct 2026",
+        "source_file": "status_update.docx"
+      },
+      {
+        "person": "Meena",
+        "task": "Backend developer; completed event registration form; responsible for notification module and API access request",
+        "evidence": "Event registration form | Meena | Done ... Notification module | Meena | 30% done ... Send the API access request to the client | Meena | 15 Nov | Not started",
+        "source_file": "status_update.docx"
+      },
+      {
         "person": "Anita",
-        "task": "Login module",
-        "evidence": "Task: Login module | Owner: Anita | Due Date: 2026-10-25 | Status: In Progress | Notes: Delayed due to exams",
-        "source_file": "sample_tasks.csv"
-      },
-      {
-        "person": "Ravi",
-        "task": "Event listing page",
-        "evidence": "Task: Event listing page | Owner: Ravi | Due Date: 2026-10-30 | Status: Not Started",
-        "source_file": "sample_tasks.csv"
-      },
-      {
-        "person": "Ravi",
-        "task": "Payment gateway integration",
-        "evidence": "Task: Payment gateway integration | Owner: Ravi | Due Date: 2026-11-05 | Status: Blocked | Notes: Waiting for gateway decision",
-        "source_file": "sample_tasks.csv"
+        "task": "Backend developer; responsible for completing login module",
+        "evidence": "Complete login module | Anita | 25 Oct 2026 ... Task: Login module | Owner: Anita | Due Date: 2026-10-25 | Status: In Progress | Notes: Delayed due to exams",
+        "source_file": "sample_meeting_notes.docx"
       },
       {
         "person": "Priya",
-        "task": "Admin dashboard",
+        "task": "Responsible for Admin dashboard",
         "evidence": "Task: Admin dashboard | Owner: Priya | Due Date: 2026-11-15 | Status: Not Started | Notes: Requirements unclear",
         "source_file": "sample_tasks.csv"
       },
       {
         "person": "Kiran",
-        "task": "Testing and bug fixes",
+        "task": "Frontend developer; responsible for Testing and bug fixes",
         "evidence": "Task: Testing and bug fixes | Owner: Kiran | Due Date: 2026-11-25 | Status: Not Started",
         "source_file": "sample_tasks.csv"
       },
       {
-        "person": "Team lead",
-        "task": "Clarify admin dashboard requirements",
-        "evidence": "Clarify admin dashboard requirements | Team lead | 18 Oct 2026",
-        "source_file": "sample_meeting_notes.docx"
+        "person": "QA engineer",
+        "task": "Responsible for test plan and test cases; currently on leave",
+        "evidence": "Test plan and test cases | QA engineer | 50% done ... QA engineer is on leave until 25 Nov",
+        "source_file": "status_update.docx"
       }
     ]
   },
   "risk": {
     "schedule_risks": [
       {
-        "risk": "The admin dashboard may slip past the November deadline.",
+        "risk": "Payment gateway vendor approval is delayed",
         "severity": "High",
+        "evidence": "Payment gateway vendor approval is delayed.",
+        "why_it_matters": "Without vendor approval the payment integration cannot be completed, pushing the overall delivery date.",
+        "source_file": "test_update.txt"
+      },
+      {
+        "risk": "Login module slipped by 5 days and may slip again",
+        "severity": "Medium",
+        "evidence": "Login module slipped by 5 days (15 Nov to 20 Nov) because the single sign‑on library needed to be replaced after it failed on mobile browsers.",
+        "why_it_matters": "The login module is a prerequisite for the admin dashboard and notification module, so further delay cascades to later work.",
+        "source_file": "status_update.docx"
+      },
+      {
+        "risk": "Testing window too short",
+        "severity": "High",
+        "evidence": "The QA engineer is on leave until 25 Nov, leaving only 5 days of testing before the 30 Nov deadline.",
+        "why_it_matters": "Insufficient testing time increases the chance of defects reaching production and may force a deadline extension.",
+        "source_file": "status_update.docx"
+      },
+      {
+        "risk": "Admin dashboard may slip past the November deadline",
+        "severity": "Medium",
         "evidence": "There is a risk that the admin dashboard will slip past the November deadline.",
-        "why_it_matters": "A delay in the admin dashboard threatens the delivery of the first working version due on 30 November 2026.",
+        "why_it_matters": "The admin dashboard cannot start until the login module is finished, so any delay compounds the schedule pressure.",
         "source_file": "sample_progress.txt"
       },
       {
-        "risk": "Work may be delayed due to backend developer exams.",
+        "risk": "Notification module progress stalled at 30% due to missing API access",
         "severity": "Medium",
-        "evidence": "The backend developer has exams in November, so work may be delayed.",
-        "why_it_matters": "Exams reduce development capacity, leading to schedule slippage for core deliverables.",
-        "source_file": "sample_proposal.pdf"
+        "evidence": "Notification module has not progressed past 30% because the API access request has not yet been sent to the client.",
+        "why_it_matters": "The notification module is needed for core functionality; lack of API access stalls its development.",
+        "source_file": "status_update.docx"
       }
     ],
     "dependency_gaps": [
       {
-        "gap": "Vendor approval from the college for the payment gateway is missing.",
-        "evidence": "We are blocked on the payment gateway because the college has not approved the vendor.",
-        "source_file": "sample_progress.txt"
+        "gap": "Missing test server credentials from client",
+        "evidence": "The client has not shared the test server credentials. Without them the app cannot be deployed or tested end to end.",
+        "source_file": "status_update.docx"
       },
       {
-        "gap": "Admin dashboard requirements are not finalized.",
-        "evidence": "Task: Admin dashboard | Owner: Priya | Due Date: 2026-11-15 | Status: Not Started | Notes: Requirements unclear",
-        "source_file": "sample_tasks.csv"
+        "gap": "Pending API approval from client",
+        "evidence": "Unresolved: nobody knows if the client IT team will approve the API access request in time.",
+        "source_file": "meeting_notes.txt"
+      },
+      {
+        "gap": "Database choice undecided (PostgreSQL or MySQL)",
+        "evidence": "Pending decision: the team has not decided whether to use PostgreSQL or MySQL. The database schema cannot be finalised until this is settled.",
+        "source_file": "status_update.docx"
       }
     ],
     "delivery_challenges": [
       {
-        "challenge": "The login module is behind schedule due to exams.",
-        "evidence": "The login module is still behind schedule. Anita has exams until 24 October.",
-        "source_file": "sample_progress.txt"
+        "challenge": "QA staffing gap – QA engineer on leave until 25 Nov",
+        "evidence": "Testing may slip because the QA engineer, Divya, is on leave until 25 November.",
+        "source_file": "meeting_notes.txt"
       },
       {
-        "challenge": "Payment gateway integration is currently blocked.",
-        "evidence": "Task: Payment gateway integration | Owner: Ravi | Due Date: 2026-11-05 | Status: Blocked | Notes: Waiting for gateway decision",
-        "source_file": "sample_tasks.csv"
+        "challenge": "Very little buffer after completing login module and receiving test server credentials",
+        "evidence": "If the test server credentials arrive by 20 Nov and the login module is finished on 20 Nov, the first version can still be delivered on 30 Nov, but with very little buffer.",
+        "source_file": "status_update.docx"
+      },
+      {
+        "challenge": "Blocked modules (notification, admin dashboard) due to missing API access and login module delay",
+        "evidence": "task: Notification module ... Blocked until API access is approved; task: Admin dashboard ... Cannot start until login module is done",
+        "source_file": "tasks.csv"
       }
     ],
     "delivery_forecast": {
-      "status": "At risk",
-      "reason": "Key tasks like the login module and payment gateway integration are already delayed or blocked. Furthermore, the admin dashboard faces unclear requirements and risks slipping past its November deadline."
+      "status": "Likely delayed",
+      "reason": "Multiple high‑severity risks (payment gateway delay, short testing window) and critical dependency gaps (missing test server credentials and API approval) leave the project with minimal buffer, and the overall status is reported as AT RISK."
     }
   },
   "blockers": {
     "pending_decisions": [
       {
-        "decision": "Payment gateway decision",
+        "decision": "Whether to use PostgreSQL or MySQL for the database",
+        "evidence": "Decision pending: whether to use PostgreSQL or MySQL for the database. Asha wants to decide by next meeting.",
+        "source_file": "meeting_notes.txt"
+      },
+      {
+        "decision": "Finalise payment gateway vendor decision",
         "evidence": "The team agreed that the payment gateway decision must be finalised before the next sprint.",
         "source_file": "sample_meeting_notes.docx"
       }
     ],
     "unresolved_issues": [
       {
-        "issue": "Requirements for the admin dashboard are unclear",
-        "evidence": "3. Requirements for the admin dashboard are still unclear.",
-        "source_file": "sample_proposal.pdf"
+        "issue": "Missing test server credentials from client",
+        "evidence": "The client has not shared the test server credentials.",
+        "source_file": "status_update.docx"
       },
       {
-        "issue": "Login module delay due to exams",
-        "evidence": "The backend developer reported that the login module is delayed because of exam preparation.",
-        "source_file": "sample_meeting_notes.docx"
-      }
-    ],
-    "blockers": [
+        "issue": "QA engineer on leave until 25 Nov, reducing testing window",
+        "evidence": "Testing window too short | High | The QA engineer is on leave until 25 Nov, leaving only 5 days of testing before the 30 Nov deadline.",
+        "source_file": "status_update.docx"
+      },
       {
-        "blocker": "The college has not approved the vendor",
-        "blocking_what": "Payment gateway",
+        "issue": "Payment gateway vendor approval delayed",
         "evidence": "We are blocked on the payment gateway because the college has not approved the vendor.",
         "source_file": "sample_progress.txt"
       }
     ],
+    "blockers": [
+      {
+        "blocker": "Notification module blocked until API access is approved",
+        "blocking_what": "Notification module progress",
+        "evidence": "Notification module has not progressed past 30% because the API access request has not yet been sent to the client.",
+        "source_file": "status_update.docx"
+      },
+      {
+        "blocker": "Admin dashboard cannot start until login module is complete",
+        "blocking_what": "Admin dashboard start",
+        "evidence": "Admin dashboard cannot start until the login module is complete, so it is now squeezed into the last week.",
+        "source_file": "status_update.docx"
+      },
+      {
+        "blocker": "Test cases execution blocked due to QA leave and missing test server",
+        "blocking_what": "Test cases execution",
+        "evidence": "Test cases execution | owner: Divya | due_date: 29 Nov | status: Blocked | notes: QA on leave until 25 Nov; no test server yet",
+        "source_file": "tasks.csv"
+      },
+      {
+        "blocker": "Payment gateway integration blocked waiting for vendor approval",
+        "blocking_what": "Payment gateway integration",
+        "evidence": "Payment gateway integration | Owner: Ravi | Due Date: 2026-11-05 | Status: Blocked | Notes: Waiting for gateway decision",
+        "source_file": "sample_tasks.csv"
+      }
+    ],
     "action_items": [
+      {
+        "task": "Event listing page",
+        "owner": "Ravi",
+        "due_date": "10 Nov 2026",
+        "status": "Done",
+        "evidence": "task: Event listing page | owner: Ravi | due_date: 10 Nov 2026 | status: Done | notes: Reviewed by team",
+        "source_file": "tasks.csv"
+      },
+      {
+        "task": "Event registration form",
+        "owner": "Meena",
+        "due_date": "12 Nov 2026",
+        "status": "Done",
+        "evidence": "task: Event registration form | owner: Meena | due_date: 12 Nov 2026 | status: Done | notes: Email validation added",
+        "source_file": "tasks.csv"
+      },
+      {
+        "task": "Login module",
+        "owner": "Ravi",
+        "due_date": "20 Nov 2026",
+        "status": "In progress",
+        "evidence": "task: Login module | owner: Ravi | due_date: 20 Nov 2026 | status: In progress | notes: Delayed from 15 Nov; SSO library issue",
+        "source_file": "tasks.csv"
+      },
+      {
+        "task": "API access request to client",
+        "owner": "Meena",
+        "due_date": "15 Nov 2026",
+        "status": "Not started",
+        "evidence": "task: API access request to client | owner: Meena | due_date: 15 Nov 2026 | status: Not started | notes: Client IT needs 3-5 working days to approve",
+        "source_file": "tasks.csv"
+      },
+      {
+        "task": "Notification module",
+        "owner": "Meena",
+        "due_date": "25 Nov 2026",
+        "status": "In progress",
+        "evidence": "task: Notification module | owner: Meena | due_date: 25 Nov 2026 | status: In progress | notes: Blocked until API access is approved",
+        "source_file": "tasks.csv"
+      },
+      {
+        "task": "Admin dashboard",
+        "owner": "Ravi",
+        "due_date": "28 Nov 2026",
+        "status": "Not started",
+        "evidence": "task: Admin dashboard | owner: Ravi | due_date: 28 Nov 2026 | status: Not started | notes: Cannot start until login module is done",
+        "source_file": "tasks.csv"
+      },
+      {
+        "task": "Event details page design",
+        "owner": "Kiran",
+        "due_date": "Not mentioned",
+        "status": "In progress",
+        "evidence": "task: Event details page design | owner: Kiran | status: In progress | notes: No due date set",
+        "source_file": "tasks.csv"
+      },
+      {
+        "task": "Test cases execution",
+        "owner": "Divya",
+        "due_date": "29 Nov 2026",
+        "status": "Blocked",
+        "evidence": "task: Test cases execution | owner: Divya | due_date: 29 Nov 2026 | status: Blocked | notes: QA on leave until 25 Nov; no test server yet",
+        "source_file": "tasks.csv"
+      },
+      {
+        "task": "Follow up with client for test server credentials",
+        "owner": "Asha",
+        "due_date": "17 Nov 2026",
+        "status": "Not started",
+        "evidence": "task: Follow up with client for test server credentials | owner: Asha | due_date: 17 Nov 2026 | status: Not started | notes: Client has not shared credentials",
+        "source_file": "tasks.csv"
+      },
+      {
+        "task": "Payment gateway integration",
+        "owner": "Ravi",
+        "due_date": "5 Nov 2026",
+        "status": "Blocked",
+        "evidence": "Task: Payment gateway integration | Owner: Ravi | Due Date: 2026-11-05 | Status: Blocked | Notes: Waiting for gateway decision",
+        "source_file": "sample_tasks.csv"
+      },
+      {
+        "task": "Ask a backup tester to cover until the QA engineer returns",
+        "owner": "Asha",
+        "due_date": "18 Nov 2026",
+        "status": "Not started",
+        "evidence": "Ask a backup tester to cover until the QA engineer returns | Asha | 18 Nov | Not started",
+        "source_file": "status_update.docx"
+      },
       {
         "task": "Finalise payment gateway",
         "owner": "Ravi",
@@ -144,52 +298,20 @@
         "source_file": "sample_meeting_notes.docx"
       },
       {
+        "task": "Complete login module",
+        "owner": "Anita",
+        "due_date": "25 Oct 2026",
+        "status": "Not mentioned",
+        "evidence": "Complete login module | Anita | 25 Oct 2026",
+        "source_file": "sample_meeting_notes.docx"
+      },
+      {
         "task": "Clarify admin dashboard requirements",
         "owner": "Team lead",
         "due_date": "18 Oct 2026",
         "status": "Not mentioned",
         "evidence": "Clarify admin dashboard requirements | Team lead | 18 Oct 2026",
         "source_file": "sample_meeting_notes.docx"
-      },
-      {
-        "task": "Login module",
-        "owner": "Anita",
-        "due_date": "2026-10-25",
-        "status": "In Progress",
-        "evidence": "Task: Login module | Owner: Anita | Due Date: 2026-10-25 | Status: In Progress | Notes: Delayed due to exams",
-        "source_file": "sample_tasks.csv"
-      },
-      {
-        "task": "Event listing page",
-        "owner": "Ravi",
-        "due_date": "2026-10-30",
-        "status": "Not Started",
-        "evidence": "Task: Event listing page | Owner: Ravi | Due Date: 2026-10-30 | Status: Not Started",
-        "source_file": "sample_tasks.csv"
-      },
-      {
-        "task": "Payment gateway integration",
-        "owner": "Ravi",
-        "due_date": "2026-11-05",
-        "status": "Blocked",
-        "evidence": "Task: Payment gateway integration | Owner: Ravi | Due Date: 2026-11-05 | Status: Blocked | Notes: Waiting for gateway decision",
-        "source_file": "sample_tasks.csv"
-      },
-      {
-        "task": "Admin dashboard",
-        "owner": "Priya",
-        "due_date": "2026-11-15",
-        "status": "Not Started",
-        "evidence": "Task: Admin dashboard | Owner: Priya | Due Date: 2026-11-15 | Status: Not Started | Notes: Requirements unclear",
-        "source_file": "sample_tasks.csv"
-      },
-      {
-        "task": "Testing and bug fixes",
-        "owner": "Kiran",
-        "due_date": "2026-11-25",
-        "status": "Not Started",
-        "evidence": "Task: Testing and bug fixes | Owner: Kiran | Due Date: 2026-11-25 | Status: Not Started",
-        "source_file": "sample_tasks.csv"
       }
     ]
   }

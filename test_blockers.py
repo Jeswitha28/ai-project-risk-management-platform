@@ -1,4 +1,5 @@
-import json
 from agents import blocker_agent
+import json
 
-print(json.dumps(blocker_agent.run(), indent=2, ensure_ascii=False))
+result = blocker_agent.run()
+print(json.dumps(result, indent=2)[:3000])

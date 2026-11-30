@@ -1,0 +1,358 @@
+{
+  "user_stories": [
+    {
+      "id": "STORY-01",
+      "story": "As an user, I want to upload project documents in PDF, DOCX, CSV, or plain text format, so that so the system can ingest them for analysis.",
+      "acceptance_criteria": [
+        "The upload interface accepts PDF, DOCX, CSV, and .txt files",
+        "Uploaded files are stored and acknowledged with a success message",
+        "Invalid file types are rejected with an appropriate error"
+      ],
+      "based_on": "Document-ingestion pipeline supporting PDF, DOCX, CSV, and plain text uploads",
+      "source_file": "Scope agent summary"
+    },
+    {
+      "id": "STORY-02",
+      "story": "As an admin, I want to configure the document‑ingestion pipeline settings, so that so I can control file size limits and supported formats.",
+      "acceptance_criteria": [
+        "A settings page allows the admin to set maximum file size",
+        "The admin can enable or disable specific file types",
+        "Changes are saved and applied to subsequent uploads"
+      ],
+      "based_on": "Document-ingestion pipeline supporting PDF, DOCX, CSV, and plain text uploads",
+      "source_file": "Scope agent summary"
+    },
+    {
+      "id": "STORY-03",
+      "story": "As an user, I want to ask natural‑language questions about my project, so that so I receive answers grounded in the uploaded documents.",
+      "acceptance_criteria": [
+        "The conversational assistant accepts typed queries",
+        "Responses reference content from the ingested documents",
+        "If the answer cannot be derived, the assistant replies with a fallback message"
+      ],
+      "based_on": "Conversational project assistant for natural‑language queries grounded in uploaded documents",
+      "source_file": "Scope agent summary"
+    },
+    {
+      "id": "STORY-04",
+      "story": "As an admin, I want to view a dashboard that shows project insights and risk summaries, so that so I can monitor overall project health at a glance.",
+      "acceptance_criteria": [
+        "The dashboard displays key metrics such as risk score, schedule variance, and health rating",
+        "Charts update automatically when new documents are ingested",
+        "The admin can filter the view by project or date range"
+      ],
+      "based_on": "Project Insights and Risk Summary Dashboard",
+      "source_file": "Scope agent summary"
+    },
+    {
+      "id": "STORY-05",
+      "story": "As an user, I want the system to automatically generate missing project artifacts like user stories and risk registers, so that so I can quickly fill gaps in documentation.",
+      "acceptance_criteria": [
+        "After document ingestion, the multi‑agent pipeline produces a list of suggested user stories",
+        "A risk register is generated with identified risks and severity levels",
+        "Generated artifacts can be downloaded as DOCX files"
+      ],
+      "based_on": "Multi‑agent pipeline that extracts scope, identifies risks, forecasts schedule challenges, generates missing documentation (user stories, risk registers), and scores project health",
+      "source_file": "Scope agent summary"
+    },
+    {
+      "id": "STORY-06",
+      "story": "As an user, I want to see a health score for my project, so that so I can understand overall risk exposure.",
+      "acceptance_criteria": [
+        "The health score is displayed as a numeric value between 0 and 100",
+        "Score calculation uses inputs from scope extraction, risk identification, and schedule forecasting",
+        "Score updates whenever new documents are added"
+      ],
+      "based_on": "Multi‑agent pipeline that extracts scope, identifies risks, forecasts schedule challenges, generates missing documentation (user stories, risk registers), and scores project health",
+      "source_file": "Scope agent summary"
+    },
+    {
+      "id": "STORY-07",
+      "story": "As an admin, I want to manage user access to the platform, so that so only authorized personnel can upload or view project data.",
+      "acceptance_criteria": [
+        "Admin can create, edit, and deactivate user accounts",
+        "Roles (e.g., viewer, contributor, admin) control permissions for upload and dashboard access",
+        "Login attempts are logged and visible in an audit view"
+      ],
+      "based_on": "Login module",
+      "source_file": "tasks.csv"
+    },
+    {
+      "id": "STORY-08",
+      "story": "As an admin, I want to receive notifications when new risks are detected, so that so I can act promptly on emerging issues.",
+      "acceptance_criteria": [
+        "The notification module sends an email or in‑app alert when the risk engine flags a high‑severity risk",
+        "Notifications include a brief description and a link to the risk details",
+        "Admins can configure the threshold for which risks trigger notifications"
+      ],
+      "based_on": "Notification module",
+      "source_file": "tasks.csv"
+    }
+  ],
+  "risk_register": [
+    {
+      "id": "R-01",
+      "risk": "Payment gateway vendor approval is delayed",
+      "category": "Schedule",
+      "severity": "High",
+      "owner": "Not mentioned",
+      "status": "Open",
+      "evidence": "Payment gateway vendor approval is delayed.",
+      "source_file": "test_update.txt",
+      "suggested_mitigation": "Escalate the vendor approval request to senior management and request temporary provisional access to continue integration work."
+    },
+    {
+      "id": "R-02",
+      "risk": "Testing window too short",
+      "category": "Schedule",
+      "severity": "High",
+      "owner": "Not mentioned",
+      "status": "Open",
+      "evidence": "The QA engineer is on leave until 25 Nov, leaving only 5 days of testing before the 30 Nov deadline.",
+      "source_file": "status_update.docx",
+      "suggested_mitigation": "Reassign another QA resource or contract a short‑term tester to cover the gap until the primary engineer returns."
+    },
+    {
+      "id": "R-03",
+      "risk": "Login module slipped by 5 days and may slip again",
+      "category": "Schedule",
+      "severity": "Medium",
+      "owner": "Not mentioned",
+      "status": "Open",
+      "evidence": "Login module slipped by 5 days (15 Nov to 20 Nov) because the single sign‑on library needed to be replaced after it failed on mobile browsers.",
+      "source_file": "status_update.docx",
+      "suggested_mitigation": "Lock in the replacement SSO library version and add a contingency buffer to the login schedule for any further integration issues."
+    },
+    {
+      "id": "R-04",
+      "risk": "Admin dashboard may slip past the November deadline",
+      "category": "Schedule",
+      "severity": "Medium",
+      "owner": "Not mentioned",
+      "status": "Open",
+      "evidence": "There is a risk that the admin dashboard will slip past the November deadline.",
+      "source_file": "sample_progress.txt",
+      "suggested_mitigation": "Prioritize core dashboard features and defer non‑essential items to a post‑release sprint to meet the November deadline."
+    },
+    {
+      "id": "R-05",
+      "risk": "Notification module progress stalled at 30% due to missing API access",
+      "category": "Schedule",
+      "severity": "Medium",
+      "owner": "Not mentioned",
+      "status": "Open",
+      "evidence": "Notification module has not progressed past 30% because the API access request has not yet been sent to the client.",
+      "source_file": "status_update.docx",
+      "suggested_mitigation": "Immediately submit the API access request to the client and identify an alternative mock API to continue development."
+    },
+    {
+      "id": "R-06",
+      "risk": "Missing test server credentials from client",
+      "category": "Dependency",
+      "severity": "Not mentioned",
+      "owner": "Not mentioned",
+      "status": "Open",
+      "evidence": "The client has not shared the test server credentials. Without them the app cannot be deployed or tested end to end.",
+      "source_file": "status_update.docx",
+      "suggested_mitigation": "Send a formal reminder to the client requesting the test server credentials and arrange a temporary shared environment if needed."
+    },
+    {
+      "id": "R-07",
+      "risk": "Pending API approval from client",
+      "category": "Dependency",
+      "severity": "Not mentioned",
+      "owner": "Not mentioned",
+      "status": "Open",
+      "evidence": "Unresolved: nobody knows if the client IT team will approve the API access request in time.",
+      "source_file": "meeting_notes.txt",
+      "suggested_mitigation": "Schedule a joint meeting with the client IT team to obtain a firm approval timeline and document a fallback plan using a stub API."
+    },
+    {
+      "id": "R-08",
+      "risk": "Database choice undecided (PostgreSQL or MySQL)",
+      "category": "Dependency",
+      "severity": "Not mentioned",
+      "owner": "Not mentioned",
+      "status": "Open",
+      "evidence": "Pending decision: the team has not decided whether to use PostgreSQL or MySQL. The database schema cannot be finalised until this is settled.",
+      "source_file": "status_update.docx",
+      "suggested_mitigation": "Facilitate a rapid decision workshop with stakeholders to select PostgreSQL or MySQL and lock the schema design accordingly."
+    },
+    {
+      "id": "R-09",
+      "risk": "QA staffing gap – QA engineer on leave until 25 Nov",
+      "category": "Delivery",
+      "severity": "Not mentioned",
+      "owner": "Not mentioned",
+      "status": "Open",
+      "evidence": "Testing may slip because the QA engineer, Divya, is on leave until 25 November.",
+      "source_file": "meeting_notes.txt",
+      "suggested_mitigation": "Allocate a backup QA tester or use automated test suites to cover critical test cases during the engineer’s absence."
+    },
+    {
+      "id": "R-10",
+      "risk": "Very little buffer after completing login module and receiving test server credentials",
+      "category": "Delivery",
+      "severity": "Not mentioned",
+      "owner": "Not mentioned",
+      "status": "Open",
+      "evidence": "If the test server credentials arrive by 20 Nov and the login module is finished on 20 Nov, the first version can still be delivered on 30 Nov, but with very little buffer.",
+      "source_file": "status_update.docx",
+      "suggested_mitigation": "Negotiate an earlier delivery of test server credentials or add a small contingency sprint before the 30 Nov deadline."
+    },
+    {
+      "id": "R-11",
+      "risk": "Blocked modules (notification, admin dashboard) due to missing API access and login module delay",
+      "category": "Delivery",
+      "severity": "Not mentioned",
+      "owner": "Not mentioned",
+      "status": "Open",
+      "evidence": "task: Notification module ... Blocked until API access is approved; task: Admin dashboard ... Cannot start until login module is done",
+      "source_file": "tasks.csv",
+      "suggested_mitigation": "Parallel‑track the notification module with a mock API and start admin dashboard UI work that does not depend on the login module."
+    }
+  ],
+  "action_items": [
+    {
+      "id": "A-01",
+      "task": "Event listing page",
+      "owner": "Ravi",
+      "due_date": "10 Nov 2026",
+      "status": "Done",
+      "source_file": "tasks.csv",
+      "evidence": "task: Event listing page | owner: Ravi | due_date: 10 Nov 2026 | status: Done | notes: Reviewed by team",
+      "note": ""
+    },
+    {
+      "id": "A-02",
+      "task": "Event registration form",
+      "owner": "Meena",
+      "due_date": "12 Nov 2026",
+      "status": "Done",
+      "source_file": "tasks.csv",
+      "evidence": "task: Event registration form | owner: Meena | due_date: 12 Nov 2026 | status: Done | notes: Email validation added",
+      "note": ""
+    },
+    {
+      "id": "A-03",
+      "task": "Login module",
+      "owner": "Ravi",
+      "due_date": "20 Nov 2026",
+      "status": "In progress",
+      "source_file": "tasks.csv",
+      "evidence": "task: Login module | owner: Ravi | due_date: 20 Nov 2026 | status: In progress | notes: Delayed from 15 Nov; SSO library issue",
+      "note": ""
+    },
+    {
+      "id": "A-04",
+      "task": "API access request to client",
+      "owner": "Meena",
+      "due_date": "15 Nov 2026",
+      "status": "Not started",
+      "source_file": "tasks.csv",
+      "evidence": "task: API access request to client | owner: Meena | due_date: 15 Nov 2026 | status: Not started | notes: Client IT needs 3-5 working days to approve",
+      "note": ""
+    },
+    {
+      "id": "A-05",
+      "task": "Notification module",
+      "owner": "Meena",
+      "due_date": "25 Nov 2026",
+      "status": "In progress",
+      "source_file": "tasks.csv",
+      "evidence": "task: Notification module | owner: Meena | due_date: 25 Nov 2026 | status: In progress | notes: Blocked until API access is approved",
+      "note": ""
+    },
+    {
+      "id": "A-06",
+      "task": "Admin dashboard",
+      "owner": "Ravi",
+      "due_date": "28 Nov 2026",
+      "status": "Not started",
+      "source_file": "tasks.csv",
+      "evidence": "task: Admin dashboard | owner: Ravi | due_date: 28 Nov 2026 | status: Not started | notes: Cannot start until login module is done",
+      "note": ""
+    },
+    {
+      "id": "A-07",
+      "task": "Event details page design",
+      "owner": "Kiran",
+      "due_date": "Not mentioned",
+      "status": "In progress",
+      "source_file": "tasks.csv",
+      "evidence": "task: Event details page design | owner: Kiran | status: In progress | notes: No due date set",
+      "note": ""
+    },
+    {
+      "id": "A-08",
+      "task": "Test cases execution",
+      "owner": "Divya",
+      "due_date": "29 Nov 2026",
+      "status": "Blocked",
+      "source_file": "tasks.csv",
+      "evidence": "task: Test cases execution | owner: Divya | due_date: 29 Nov 2026 | status: Blocked | notes: QA on leave until 25 Nov; no test server yet",
+      "note": ""
+    },
+    {
+      "id": "A-09",
+      "task": "Follow up with client for test server credentials",
+      "owner": "Asha",
+      "due_date": "17 Nov 2026",
+      "status": "Not started",
+      "source_file": "tasks.csv",
+      "evidence": "task: Follow up with client for test server credentials | owner: Asha | due_date: 17 Nov 2026 | status: Not started | notes: Client has not shared credentials",
+      "note": ""
+    },
+    {
+      "id": "A-10",
+      "task": "Payment gateway integration",
+      "owner": "Ravi",
+      "due_date": "5 Nov 2026",
+      "status": "Blocked",
+      "source_file": "sample_tasks.csv",
+      "evidence": "Task: Payment gateway integration | Owner: Ravi | Due Date: 2026-11-05 | Status: Blocked | Notes: Waiting for gateway decision",
+      "note": ""
+    },
+    {
+      "id": "A-11",
+      "task": "Ask a backup tester to cover until the QA engineer returns",
+      "owner": "Asha",
+      "due_date": "18 Nov 2026",
+      "status": "Not started",
+      "source_file": "status_update.docx",
+      "evidence": "Ask a backup tester to cover until the QA engineer returns | Asha | 18 Nov | Not started",
+      "note": ""
+    },
+    {
+      "id": "A-12",
+      "task": "Finalise payment gateway",
+      "owner": "Ravi",
+      "due_date": "20 Oct 2026",
+      "status": "Not mentioned",
+      "source_file": "sample_meeting_notes.docx",
+      "evidence": "Finalise payment gateway | Ravi | 20 Oct 2026",
+      "note": ""
+    },
+    {
+      "id": "A-13",
+      "task": "Complete login module",
+      "owner": "Anita",
+      "due_date": "25 Oct 2026",
+      "status": "Not mentioned",
+      "source_file": "sample_meeting_notes.docx",
+      "evidence": "Complete login module | Anita | 25 Oct 2026",
+      "note": ""
+    },
+    {
+      "id": "A-14",
+      "task": "Clarify admin dashboard requirements",
+      "owner": "Team lead",
+      "due_date": "18 Oct 2026",
+      "status": "Not mentioned",
+      "source_file": "sample_meeting_notes.docx",
+      "evidence": "Clarify admin dashboard requirements | Team lead | 18 Oct 2026",
+      "note": ""
+    }
+  ],
+  "warnings": []
+}

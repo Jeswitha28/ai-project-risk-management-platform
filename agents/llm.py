@@ -31,12 +31,18 @@ def _ask_once(prompt):
     if PROVIDER == "groq":
         from groq import Groq
         client = Groq()  # finds GROQ_API_KEY by itself
-        model = os.getenv("LLM_MODEL", "llama-3.3-70b-versatile")
+        model = os.getenv("LLM_MODEL", "openai/gpt-oss-120b")
+        extra = {}
+        if "gpt-oss" in model:
+            extra["reasoning_effort"] = "low"   # less hidden thinking, more room for the answer
         reply = client.chat.completions.create(
             model=model,
             messages=[{"role": "user", "content": prompt}],
+            max_completion_tokens=6000,
+            **extra,
         )
-        return reply.choices[0].message.content
+        print("finish_reason:", reply.choices[0].finish_reason)
+        return reply.choices[0].message.content or ""
 
     raise ValueError(f"Unknown LLM_PROVIDER: {PROVIDER}")
 
@@ -60,7 +66,12 @@ def ask_llm(prompt, tries=5):
 
 def ask_llm_json(prompt):
     """Ask the AI and turn its answer into a Python dictionary."""
-    text = ask_llm(prompt)
+    text = ""
+    for _ in range(3):                      # try up to 3 times if the reply is empty
+        text = ask_llm(prompt)
+        if text and text.strip():
+            break
+        print("Empty reply from AI, trying again...")
     start, end = text.find("{"), text.rfind("}")   # keep only the { ... } part
     if start == -1 or end == -1:
         return {"error": "AI did not return JSON", "raw": text}
