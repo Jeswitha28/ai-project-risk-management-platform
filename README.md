@@ -1,17 +1,48 @@
 # Development of AI-Driven Enterprise Project Intelligence & Risk Management Platform
 
-Milestone 1: document ingestion, RAG pipeline and upload interface.
+An AI platform that ingests project documents, analyses them with a multi-agent system, scores project health, generates project documentation, and answers questions through a conversational assistant.
 
-## What is built
+## Overview
+
+| Milestone | Focus |
+|---|---|
+| 1 | Document ingestion, RAG pipeline and upload interface |
+| 2 | Multi-agent analysis (scope, risks, blockers) |
+| 3 | Documentation generation, health scoring, conversational assistant |
+| 4 | Insights dashboard, incremental upload, end-to-end testing |
+
+## Setup
+
+```
+python -m venv venv
+venv\Scripts\activate
+pip install -r requirements.txt
+```
+
+Create a `.env` file (see `.env.example`):
+
+```
+LLM_PROVIDER=groq
+LLM_MODEL=openai/gpt-oss-120b
+GROQ_API_KEY=your_key_here
+```
+
+## Run
+
+```
+streamlit run app.py
+```
+
+---
+
+## Milestone 1: Document Ingestion & RAG Pipeline
+
+### What is built
 - Upload PDF, DOCX, CSV and TXT files (several at once)
 - Split the text into chunks, convert them into embeddings, store them in ChromaDB
 - Ask questions and see the best matching chunks with source and score
 
-## Setup
-pip install -r requirements.txt
-
-## Run
-streamlit run app.py
+---
 
 ## Milestone 2: Multi-Agent Analysis
 
@@ -27,7 +58,7 @@ an evidence sentence and source file to every finding.
 
 ### How to run
 1. Put documents (PDF, DOCX, TXT, CSV) in `data/` and run `python build_index.py`
-2. Create a `.env` file with `LLM_PROVIDER`, `GEMINI_API_KEY` and `LLM_MODEL`
+2. Create a `.env` file with `LLM_PROVIDER`, `LLM_MODEL` and the matching API key (`GROQ_API_KEY` or `GEMINI_API_KEY`)
 3. Run `python run_agents.py`. Results are saved to `outputs/results.json`
 
 ### Design choices
@@ -42,3 +73,42 @@ Tested on documents in PDF, DOCX, TXT and CSV formats. See the validation table.
 ### Known limitations
 - Overdue tasks are not flagged automatically
 - Conflicting numbers in different documents are not reconciled
+
+---
+
+## Milestone 3: Documentation, Health Scoring & Conversational Assistant
+
+| Component | File | What it does |
+|---|---|---|
+| Documentation Generation Agent | agents/doc_agent.py | Generates user stories, a risk register and action item lists from the analysed documents |
+| Project Health Scoring Module | agents/health.py | Computes an overall health score from scope clarity, timeline risk and blocker count |
+| Conversational Project Intelligence Assistant | agents/assistant.py | RAG-based Q&A over the indexed documents, with answers grounded in source files |
+
+### Validation
+The assistant was validated against uploaded documents using `validate_assistant.py`, with further checks in `test_docs.py` and `test_health.py`.
+
+---
+
+## Milestone 4: Insights Dashboard, Incremental Upload & Final Testing
+
+- **Project Insights & Risk Summary Dashboard** (`views/dashboard.py`): a consolidated view of health score, risks, blockers and scope
+- **Incremental document upload** (`views/upload.py`, `manage_index.py`): files that are already indexed are skipped using a content hash, with an indexed documents table and an upload log
+- **Auto re-run with before/after comparison**: analysis re-runs automatically after new uploads and shows what changed
+- **End-to-end testing**: the full flow was tested from upload to analysis, documentation, health score and assistant
+- **Documentation**: technical documentation, project report and final demo (see links below)
+
+---
+
+## Project Structure
+
+```
+risk_advisor/
+├── app.py                # Streamlit entry point
+├── core.py               # Shared logic
+├── agents/               # Scope, risk, blocker, doc, health, assistant agents + llm.py
+├── views/                # Streamlit pages (dashboard, upload, assistant, etc.)
+├── data/                 # Input project documents
+├── outputs/              # results.json, documents.json
+└── .streamlit/           # UI theme config
+```
+
